@@ -1,0 +1,73 @@
+<div class="landing-container" [class.sidebar-open]="isSidebarOpen">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Menu</h2>
+            <button class="close-btn" (click)="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="javascript:void(0)" (click)="openUploadModal()" class="active"><i class="fas fa-upload"></i>
+                    Upload Shapefile</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#"><i class="fas fa-users"></i> Users</a></li>
+        </ul>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="sidebar-overlay" (click)="toggleSidebar()"></div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" *ngIf="isUploadModalOpen">
+        <div class="modal-content">
+            <app-upload-shape (close)="closeUploadModal()"></app-upload-shape>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <button class="menu-toggle" (click)="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <h1 class="page-title">Geospatial Data Hub</h1>
+            </div>
+            <div class="tabs">
+                <button *ngFor="let tab of tabs" class="tab-btn" [class.active]="activeTab === tab"
+                    (click)="filterFiles(tab)">
+                    {{ tab }}
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        <div class="file-grid" *ngIf="filteredFiles.length > 0; else noFiles">
+            <div class="file-card" *ngFor="let file of filteredFiles">
+                <div class="card-header">
+                    <span class="file-type-badge" [ngClass]="getTypeBadgeClass(file.type)">{{ file.type }}</span>
+                    <button class="menu-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+                <div class="card-body">
+                    <h3 class="file-name" title="{{ file.name }}">{{ file.name }}</h3>
+                    <p class="file-desc">{{ file.description }}</p>
+                </div>
+                <div class="card-footer">
+                    <div class="file-meta">
+                        <span class="file-size">{{ file.size }}</span>
+                        <span class="upload-date">{{ file.uploadDate | date:'mediumDate' }}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-btn preview" title="Preview"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn download" title="Download"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #noFiles>
+            <div class="empty-state">
+                <p>No files found for this category.</p>
+            </div>
+        </ng-template>
+    </main>
+</div>

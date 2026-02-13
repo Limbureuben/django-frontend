@@ -1,0 +1,29 @@
+<div class="upload-container">
+    <div class="modal-header">
+        <h2>Upload Shapefile</h2>
+        <button class="close-btn" (click)="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="upload-form">
+        <div class="form-group">
+            <label for="file-upload" class="file-drop-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span *ngIf="!selectedFile">Click or drag file here to upload</span>
+                <span *ngIf="selectedFile" class="file-name">{{ fileName }}</span>
+                <input type="file" id="file-upload" (change)="onFileSelected($event)" accept=".shp,.zip,.dbf,.tif"
+                    hidden>
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" [(ngModel)]="description" name="description" rows="3"
+                placeholder="Enter file description..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="btn-submit" [disabled]="!selectedFile">Upload</button>
+        </div>
+    </form>
+</div>
